@@ -14,6 +14,26 @@ These changes were implemented to:
 ### 1.1.0 Version Updates
 
 1. Added cec.routing.js javascript interop file to interact with browser onbeforeunload event.
+
+### 1.2.0 Version Updates
+
+There are two sets of changes in 1.2.0.  
+
+1. A renaming exercise to remove the word **PAGE**, and replace it with **Route**.  Blazor Apps don't navigate between pages - and using the word pages can be very confusing for many.  They immediately associate many other classic web page attributes to Routed Components/Route Views that simply don't apply. With that comes some methods/events/properties getting new names and the old ones marked as **OBSELETE**.  The internal ones don't affect users, but the ones that do are in the *IRecordRoutingComponent* interface and *RouterSessionService*:
+* *PageUrl* becomes *RouteUrl*.
+* *LastPageUrl* becomes *LastRouteUrl*.
+* *IntraPageNavigation* becomes *SameComponentNavigation*.
+* *TriggerIntraPageNavigation* becomes *TriggerSameComponentNavigation*.
+
+1. Adding *ReturnRouteUrl* to the *RouterSessionService* so you can return from where you came in a routed component.
+2. Reworking the *OnLocationChanged* event handler to run in a more "async" fashion to sort some issues with event handler blocking in WASM applications (which only have one thread).
+3. Adding a *RouterDelay* property to *IRecordRoutingComponent* to give some fine control on the async behaviour of *OnLocationChanged*.
+
+
+1. 
+
+
+
 1. Added C# JSInterop method _SetPageExitCheck_ to RouterSessionService to access javascript interop code.
 1. Cleaned up RouterSessionService and RecordRouter code.
 1. Updated the Sample Site code to implement the _SetPageExitCheck_ in the WeatherForecast editor.
