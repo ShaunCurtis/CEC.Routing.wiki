@@ -29,7 +29,7 @@ These changes were implemented to:
 
 ### 5.0.0 Version Updates
 
-Code reworking to update to Net5 and incorporate Net5 Routing enhancements.  Version updating to 5 inline with the Net version!
+Code reworking to update to Net5 and incorporate Net5 Routing enhancements.  Version updating to 5 in line with the Net version!
 
 1. Removal of all the **Obselete** marked code.
 2. Update of code base to the Net5.0 Router including all associated classes.
