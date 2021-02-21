@@ -26,3 +26,12 @@ These changes were implemented to:
 1. Adding *ReturnRouteUrl* to the *RouterSessionService* so you can return from whence you came in a routed component.
 2. Reworking the *OnLocationChanged* event handler to run in a more "async" fashion.  This sorts an issue with event handler blocking in WASM single thread applications.
 3. Adding a *RouterDelay* property to *IRecordRoutingComponent* to give some fine control over the async behaviour of *OnLocationChanged*.
+
+### 5.0.0 Version Updates
+
+Code reworking to update to Net5 and incorporate Net5 Routing enhancements.
+
+1. Removal of all the **Obselete** marked code.
+2. Update of code base to the Net5.0 Router including all associated classes.
+3. Reworking of the `OnLocationChanged` code into the 'RouterSessionService.CanRoute()'.
+4. Changes to Router new `RunOnNavigateAsync` method to call `CanRoute()` to check if navigation allowed and handling `ReNavigateAsync`.
